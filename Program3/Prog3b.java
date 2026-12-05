@@ -2,8 +2,10 @@
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 public class Prog3b {
 
@@ -33,8 +35,22 @@ public class Prog3b {
         addFlight("atlanta", "boston");
     }
 
-    // TODO: Search the flights to see if a route exists (not done yet, always says false for now).
+    // Starts the search with an empty list of visited cities.
     private static boolean hasRoute(String from, String to) {
+        return search(from, to, new HashSet<>());
+    }
+
+    // Tries every direct flight out of a city, skipping cities we already visited so we never loop forever.
+    private static boolean search(String current, String to, Set<String> visited) {
+        visited.add(current);
+        for (String next : flights.getOrDefault(current, new ArrayList<>())) {
+            if (next.equals(to)) {
+                return true;
+            }
+            if (!visited.contains(next) && search(next, to, visited)) {
+                return true;
+            }
+        }
         return false;
     }
 

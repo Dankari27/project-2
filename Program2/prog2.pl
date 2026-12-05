@@ -43,6 +43,27 @@ decoder_1to2(A, D0, D1) :-
     not(A, D0),
     D1 = A.
 
+% 2-to-4 decoder: exactly one of the four outputs turns on, picked by the two inputs A and B.
+decoder_2to4(A, B, D0, D1, D2, D3) :-
+    bit(A),
+    bit(B),
+    not(A, NotA),
+    not(B, NotB),
+    and(NotA, NotB, D0),
+    and(NotA, B, D1),
+    and(A, NotB, D2),
+    and(A, B, D3).
+
+% 2-input multiplexer: when S is 0 the output is I0, and when S is 1 the output is I1.
+mux_2to1(I0, I1, S, Y) :-
+    bit(I0),
+    bit(I1),
+    bit(S),
+    not(S, NotS),
+    and(I0, NotS, Pick0),
+    and(I1, S, Pick1),
+    or(Pick0, Pick1, Y).
+
 % Print every row of the half-subtractor truth table.
 half_subtractor_table :-
     writeln('A B | Difference Borrow'),
@@ -55,6 +76,18 @@ decoder_1to2_table :-
     forall(decoder_1to2(A, D0, D1),
            format("~w | ~w  ~w~n", [A, D0, D1])).
 
+% Print every row of the 2-to-4 decoder truth table.
+decoder_2to4_table :-
+    writeln('A B | D0 D1 D2 D3'),
+    forall(decoder_2to4(A, B, D0, D1, D2, D3),
+           format("~w ~w | ~w  ~w  ~w  ~w~n", [A, B, D0, D1, D2, D3])).
+
+% Print every row of the 2-input multiplexer truth table.
+mux_2to1_table :-
+    writeln('I0 I1 S | Y'),
+    forall(mux_2to1(I0, I1, S, Y),
+           format("~w  ~w  ~w | ~w~n", [I0, I1, S, Y])).
+
 % Show the user how to use each circuit.
 show_instructions :-
     nl,
@@ -66,4 +99,10 @@ show_instructions :-
     nl,
     writeln('1-to-2 Decoder:   decoder_1to2(A, D0, D1).'),
     writeln('   Example: decoder_1to2(1, D0, D1).       Full table: decoder_1to2_table.'),
+    nl,
+    writeln('2-to-4 Decoder:   decoder_2to4(A, B, D0, D1, D2, D3).'),
+    writeln('   Example: decoder_2to4(1, 0, D0, D1, D2, D3).   Full table: decoder_2to4_table.'),
+    nl,
+    writeln('2-Input MUX:      mux_2to1(I0, I1, S, Y).'),
+    writeln('   Example: mux_2to1(0, 1, 1, Y).          Full table: mux_2to1_table.'),
     nl.

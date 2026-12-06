@@ -86,54 +86,102 @@ mux_4to1(I0, I1, I2, I3, S1, S0, Y) :-
     or(Pick2, Pick3, High),
     or(Low, High, Y).
 
-% Print every row of the half-subtractor truth table.
+% Print one row of the half-subtractor table, then fail so Prolog finds the next row.
+half_subtractor_rows :-
+    half_subtractor(A, B, Difference, Borrow),
+    write(A), write(' '), write(B), write(' | '),
+    write(Difference), write('          '), write(Borrow), nl,
+    fail.
+
+% Stop once every row has been printed.
+half_subtractor_rows.
+
+% Print the header and every row of the half-subtractor truth table.
 half_subtractor_table :-
-    writeln('A B | Difference Borrow'),
-    forall(half_subtractor(A, B, D, Bo),
-           format("~w ~w | ~w          ~w~n", [A, B, D, Bo])).
+    write('A B | Difference Borrow'), nl,
+    half_subtractor_rows.
 
-% Print every row of the 1-to-2 decoder truth table.
+% Print one row of the 1-to-2 decoder table, then fail so Prolog finds the next row.
+decoder_1to2_rows :-
+    decoder_1to2(A, D0, D1),
+    write(A), write(' | '),
+    write(D0), write('  '), write(D1), nl,
+    fail.
+
+% Stop once every row has been printed.
+decoder_1to2_rows.
+
+% Print the header and every row of the 1-to-2 decoder truth table.
 decoder_1to2_table :-
-    writeln('A | D0 D1'),
-    forall(decoder_1to2(A, D0, D1),
-           format("~w | ~w  ~w~n", [A, D0, D1])).
+    write('A | D0 D1'), nl,
+    decoder_1to2_rows.
 
-% Print every row of the 2-to-4 decoder truth table.
+% Print one row of the 2-to-4 decoder table, then fail so Prolog finds the next row.
+decoder_2to4_rows :-
+    decoder_2to4(A, B, D0, D1, D2, D3),
+    write(A), write(' '), write(B), write(' | '),
+    write(D0), write('  '), write(D1), write('  '),
+    write(D2), write('  '), write(D3), nl,
+    fail.
+
+% Stop once every row has been printed.
+decoder_2to4_rows.
+
+% Print the header and every row of the 2-to-4 decoder truth table.
 decoder_2to4_table :-
-    writeln('A B | D0 D1 D2 D3'),
-    forall(decoder_2to4(A, B, D0, D1, D2, D3),
-           format("~w ~w | ~w  ~w  ~w  ~w~n", [A, B, D0, D1, D2, D3])).
+    write('A B | D0 D1 D2 D3'), nl,
+    decoder_2to4_rows.
 
-% Print every row of the 2-input multiplexer truth table.
+% Print one row of the 2-input multiplexer table, then fail so Prolog finds the next row.
+mux_2to1_rows :-
+    mux_2to1(I0, I1, S, Y),
+    write(I0), write('  '), write(I1), write('  '), write(S),
+    write(' | '), write(Y), nl,
+    fail.
+
+% Stop once every row has been printed.
+mux_2to1_rows.
+
+% Print the header and every row of the 2-input multiplexer truth table.
 mux_2to1_table :-
-    writeln('I0 I1 S | Y'),
-    forall(mux_2to1(I0, I1, S, Y),
-           format("~w  ~w  ~w | ~w~n", [I0, I1, S, Y])).
+    write('I0 I1 S | Y'), nl,
+    mux_2to1_rows.
 
-% Print every row of the 4-input multiplexer truth table.
+% Print one row of the 4-input multiplexer table, then fail so Prolog finds the next row.
+mux_4to1_rows :-
+    mux_4to1(I0, I1, I2, I3, S1, S0, Y),
+    write(I0), write('  '), write(I1), write('  '),
+    write(I2), write('  '), write(I3), write('  '),
+    write(S1), write('  '), write(S0),
+    write('  | '), write(Y), nl,
+    fail.
+
+% Stop once every row has been printed.
+mux_4to1_rows.
+
+% Print the header and every row of the 4-input multiplexer truth table.
 mux_4to1_table :-
-    writeln('I0 I1 I2 I3 S1 S0 | Y'),
-    forall(mux_4to1(I0, I1, I2, I3, S1, S0, Y),
-           format("~w  ~w  ~w  ~w  ~w  ~w  | ~w~n", [I0, I1, I2, I3, S1, S0, Y])).
+    write('I0 I1 I2 I3 S1 S0 | Y'), nl,
+    mux_4to1_rows.
 
 % Show the user how to use each circuit.
 show_instructions :-
     nl,
-    writeln('=== Digital Circuits in Prolog ==='),
-    writeln('All inputs and outputs are 0 or 1. Use variables to see every row.'),
+    write('=== Digital Circuits in Prolog ==='), nl,
+    write('All inputs and outputs are 0 or 1. Use variables to see every row.'), nl,
     nl,
-    writeln('Half-Subtractor:  half_subtractor(A, B, Difference, Borrow).'),
-    writeln('   Example: half_subtractor(0, 1, D, B).   Full table: half_subtractor_table.'),
+    write('Half-Subtractor:  half_subtractor(A, B, Difference, Borrow).'), nl,
+    write('   Example: half_subtractor(0, 1, D, B).   Full table: half_subtractor_table.'), nl,
     nl,
-    writeln('1-to-2 Decoder:   decoder_1to2(A, D0, D1).'),
-    writeln('   Example: decoder_1to2(1, D0, D1).       Full table: decoder_1to2_table.'),
+    write('1-to-2 Decoder:   decoder_1to2(A, D0, D1).'), nl,
+    write('   Example: decoder_1to2(1, D0, D1).       Full table: decoder_1to2_table.'), nl,
     nl,
-    writeln('2-to-4 Decoder:   decoder_2to4(A, B, D0, D1, D2, D3).'),
-    writeln('   Example: decoder_2to4(1, 0, D0, D1, D2, D3).   Full table: decoder_2to4_table.'),
+    write('2-to-4 Decoder:   decoder_2to4(A, B, D0, D1, D2, D3).'), nl,
+    write('   Example: decoder_2to4(1, 0, D0, D1, D2, D3).   Full table: decoder_2to4_table.'), nl,
     nl,
-    writeln('2-Input MUX:      mux_2to1(I0, I1, S, Y).'),
-    writeln('   Example: mux_2to1(0, 1, 1, Y).          Full table: mux_2to1_table.'),
+    write('2-Input MUX:      mux_2to1(I0, I1, S, Y).'), nl,
+    write('   Example: mux_2to1(0, 1, 1, Y).          Full table: mux_2to1_table.'), nl,
     nl,
-    writeln('4-Input MUX:      mux_4to1(I0, I1, I2, I3, S1, S0, Y).'),
-    writeln('   Example: mux_4to1(0, 0, 1, 0, 1, 0, Y). Full table: mux_4to1_table.'),
+    write('4-Input MUX:      mux_4to1(I0, I1, I2, I3, S1, S0, Y).'), nl,
+    write('   Example: mux_4to1(0, 0, 1, 0, 1, 0, Y). Full table: mux_4to1_table.'), nl,
     nl.

@@ -3,18 +3,18 @@
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
 
 public class Prog3b {
 
     // Holds each city and the list of cities it has a direct flight to.
-    private static final Map<String, List<String>> flights = new HashMap<>();
+    private static HashMap<String, ArrayList<String>> flights = new HashMap<String, ArrayList<String>>();
 
     // Adds one direct one-way flight to the map.
     private static void addFlight(String from, String to) {
-        flights.computeIfAbsent(from, k -> new ArrayList<>()).add(to);
+        if (!flights.containsKey(from)) {
+            flights.put(from, new ArrayList<String>());
+        }
+        flights.get(from).add(to);
     }
 
     // Loads all the direct flights from the graph.
@@ -35,20 +35,36 @@ public class Prog3b {
         addFlight("atlanta", "boston");
     }
 
-    // Starts the search with an empty list of visited cities.
+    // Starts the search with an empty set of visited cities.
     private static boolean hasRoute(String from, String to) {
-        return search(from, to, new HashSet<>());
+        HashSet<String> visited = new HashSet<String>();
+        return search(from, to, visited);
     }
 
     // Tries every direct flight out of a city, skipping cities we already visited so we never loop forever.
-    private static boolean search(String current, String to, Set<String> visited) {
+    private static boolean search(String current, String to, HashSet<String> visited) {
         visited.add(current);
-        for (String next : flights.getOrDefault(current, new ArrayList<>())) {
+
+        // A city with no flights out cannot lead anywhere.
+        if (!flights.containsKey(current)) {
+            return false;
+        }
+
+        ArrayList<String> nextCities = flights.get(current);
+        for (int i = 0; i < nextCities.size(); i++) {
+            String next = nextCities.get(i);
+
+            // We found the city we were looking for.
             if (next.equals(to)) {
                 return true;
             }
-            if (!visited.contains(next) && search(next, to, visited)) {
-                return true;
+
+            // Keep searching from this city if we have not been there yet.
+            if (!visited.contains(next)) {
+                boolean found = search(next, to, visited);
+                if (found) {
+                    return true;
+                }
             }
         }
         return false;
@@ -66,6 +82,12 @@ public class Prog3b {
         String to = args[1].replace(",", "").trim().toLowerCase();
 
         loadFlights();
-        System.out.println(hasRoute(from, to) + ".");
+
+        boolean answer = hasRoute(from, to);
+        if (answer) {
+            System.out.println("true.");
+        } else {
+            System.out.println("false.");
+        }
     }
 }

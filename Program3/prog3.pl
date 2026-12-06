@@ -16,17 +16,17 @@ direct(atlanta, dallas).
 direct(atlanta, albany).
 direct(atlanta, boston).
 
-% There is a route if we can get from From to To without visiting a city twice.
+% There is a flight route if we can find one path, and once finds just the first path so we get a single true.
 flight(From, To) :-
-    route(From, To, [From]),
-    !.
+    once(route(From, To, [From])).
 
 % A direct flight counts as a route.
-route(From, To, _) :-
+route(From, To, _Visited) :-
     direct(From, To).
 
-% Otherwise, fly to a new city we have not been to yet and keep going from there.
+% Otherwise, fly to a city we have not been to yet and keep going from there.
 route(From, To, Visited) :-
     direct(From, Next),
-    \+ member(Next, Visited),
-    route(Next, To, [Next | Visited]).
+    not(member(Next, Visited)),
+    append(Visited, [Next], NewVisited),
+    route(Next, To, NewVisited).

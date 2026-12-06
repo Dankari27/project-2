@@ -10,7 +10,15 @@ cooperative_epic(Game, Minutes) :-
     play_time(Game, Minutes),
     Minutes >= 120.
 
-% Print every cooperative epic with its play time.
+% Print one cooperative epic, then fail so Prolog goes back and finds the next one.
 show_cooperative_epics :-
-    forall(cooperative_epic(Game, Minutes),
-           format("~w (~w minutes)~n", [Game, Minutes])).
+    cooperative_epic(Game, Minutes),
+    write(Game),
+    write(' ('),
+    write(Minutes),
+    write(' minutes)'),
+    nl,
+    fail.
+
+% When there are no more games left to print, finish successfully.
+show_cooperative_epics.

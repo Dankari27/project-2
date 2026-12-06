@@ -23,14 +23,15 @@ course(cosc412, location(yr7800, 125), time(r, 1900), instructor(deng)).
 
 % True if the instructor teaches a class at the given time.
 is_teaching(LastName, Period) :-
-    course(_, _, Period, instructor(LastName)).
+    course(_Course, _Location, Period, instructor(LastName)).
 
-% True if the course is taught by the instructor (distinct stops the same answer showing up twice).
+% True if the course is taught by the instructor, and distinct makes each pair show up only once.
 is_instructor(LastName, Course) :-
-    distinct(LastName-Course, course(Course, _, _, instructor(LastName))).
+    distinct(teaches(LastName, Course),
+             course(Course, _Location, _Time, instructor(LastName))).
 
 % True if the instructor is in the given location on the given day and hour.
 is_busy(LastName, Days, Hour, Location) :-
-    course(_, Location, time(Days, Hour), instructor(LastName)).
+    course(_Course, Location, time(Days, Hour), instructor(LastName)).
 
 % TODO: Add the rules cannot_meet and schedule_conflict here.

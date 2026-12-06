@@ -21,4 +21,16 @@ course(cosc418, location(yr7800, 202), time(r, 1400), instructor(wang)).
 course(cosc412, location(yr7800, 125), time(t, 1900), instructor(deng)).
 course(cosc412, location(yr7800, 125), time(r, 1900), instructor(deng)).
 
-% TODO: Add the rules is_teaching, is_instructor, is_busy, cannot_meet, and schedule_conflict here.
+% True if the instructor teaches a class at the given time.
+is_teaching(LastName, Period) :-
+    course(_, _, Period, instructor(LastName)).
+
+% True if the course is taught by the instructor (distinct stops the same answer showing up twice).
+is_instructor(LastName, Course) :-
+    distinct(LastName-Course, course(Course, _, _, instructor(LastName))).
+
+% True if the instructor is in the given location on the given day and hour.
+is_busy(LastName, Days, Hour, Location) :-
+    course(_, Location, time(Days, Hour), instructor(LastName)).
+
+% TODO: Add the rules cannot_meet and schedule_conflict here.

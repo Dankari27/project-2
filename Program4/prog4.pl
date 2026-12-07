@@ -34,4 +34,18 @@ is_instructor(LastName, Course) :-
 is_busy(LastName, Days, Hour, Location) :-
     course(_Course, Location, time(Days, Hour), instructor(LastName)).
 
-% TODO: Add the rules cannot_meet and schedule_conflict here.
+% Two instructors cannot meet at a time if the first one is teaching then.
+cannot_meet(Time, Instructor1, _Instructor2) :-
+    is_teaching(Instructor1, Time).
+
+% They also cannot meet if only the second one is teaching then (so the same time is not listed twice).
+cannot_meet(Time, Instructor1, Instructor2) :-
+    is_teaching(Instructor2, Time),
+    \+ is_teaching(Instructor1, Time).
+
+% Two different courses conflict if they meet on the same day at the same start time, and distinct lists each pair once.
+schedule_conflict(Course1, Course2) :-
+    distinct(Course1-Course2,
+             ( course(Course1, _Location1, time(Day, Start), _Instructor1),
+               course(Course2, _Location2, time(Day, Start), _Instructor2),
+               Course1 \= Course2 )).

@@ -41,6 +41,32 @@ hates(Hater, Other) :-
     spouse(Hater, Spouse),
     having_affair(Other, Spouse).
 
-% TODO: Add the greed rule (greedy, not rich, and the victim is rich).
-% TODO: Add the suspect rule that uses both motives against the victim.
+% Someone would kill for money if they are greedy, they are not rich, and the other person is rich.
+greedy_motive(Killer, Other) :-
+    greedy(Killer),
+    not(rich(Killer)),
+    rich(Other).
+
+% A guest is a suspect if they hate the victim.
+suspect(Person) :-
+    victim(Victim),
+    guest(Person),
+    hates(Person, Victim).
+
+% A guest is also a suspect if they would kill the victim for money.
+suspect(Person) :-
+    victim(Victim),
+    guest(Person),
+    greedy_motive(Person, Victim).
+
+% Print one suspect, then fail so Prolog goes back and finds the next one.
+show_suspects :-
+    suspect(Person),
+    write(Person),
+    nl,
+    fail.
+
+% When there are no more suspects left to print, finish successfully.
+show_suspects.
+
 % TODO: Add one marked fact that leaves only one suspect.

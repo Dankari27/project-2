@@ -168,4 +168,20 @@ mux_4to1_table :-
 show_instructions :-
     nl,
     write('=== Digital Circuits in Prolog ==='), nl,
-    write('All inputs and outputs are 0 or 1. Uses variables to see every row.'), nl.
+    write('All inputs and outputs are 0 or 1. Uses variables to see every row.'), nl,
+    nl,
+    write('Half-Subtractor:  half_subtractor(A, B, Difference, Borrow).'), nl,
+    write('   Example: half_subtractor(0, 1, D, B).   Full table: half_subtractor_table.'), nl,
+    nl,
+    write('1-to-2 Decoder:   decoder_1to2(A, D0, D1).'), nl,
+    write('   Example: decoder_1to2(1, D0, D1).       Full table: decoder_1to2_table.'), nl,
+    nl,
+    write('2-to-4 Decoder:   decoder_2to4(A, B, D0, D1, D2, D3).'), nl,
+    write('   Example: decoder_2to4(1, 0, D0, D1, D2, D3).   Full table: decoder_2to4_table.'), nl,
+    nl,
+    write('2-Input MUX:      mux_2to1(I0, I1, S, Y).'), nl,
+    write('   Example: mux_2to1(0, 1, 1, Y).          Full table: mux_2to1_table.'), nl,
+    nl,
+    write('4-Input MUX:      mux_4to1(I0, I1, I2, I3, S1, S0, Y).'), nl,
+    write('   Example: mux_4to1(0, 0, 1, 0, 1, 0, Y). Full table: mux_4to1_table.'), nl,
+    nl.

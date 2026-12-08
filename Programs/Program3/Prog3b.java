@@ -41,8 +41,7 @@ public class Prog3b {
         return search(from, to, visited);
     }
 
-    // tries every direct flight out of a city skipping cities we already visited so
-    // we never loop forever.
+    // tries every direct flight out of a city, skipping cities we already visited so we never loop forever.
     private static boolean search(String current, String to, HashSet<String> visited) {
         visited.add(current);
 

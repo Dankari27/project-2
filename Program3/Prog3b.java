@@ -6,10 +6,10 @@ import java.util.HashSet;
 
 public class Prog3b {
 
-    // Holds each city and the list of cities it has a direct flight to.
+    // holds each city and the list of cities it has a direct flight to
     private static HashMap<String, ArrayList<String>> flights = new HashMap<String, ArrayList<String>>();
 
-    // Adds one direct one-way flight to the map.
+    // adds one direct one way flight to the map.
     private static void addFlight(String from, String to) {
         if (!flights.containsKey(from)) {
             flights.put(from, new ArrayList<String>());
@@ -17,7 +17,7 @@ public class Prog3b {
         flights.get(from).add(to);
     }
 
-    // Loads all the direct flights from the graph.
+    // Loads all the direct flights from the graph
     private static void loadFlights() {
         addFlight("fresno", "seattle");
         addFlight("fresno", "albany");
@@ -35,13 +35,14 @@ public class Prog3b {
         addFlight("atlanta", "boston");
     }
 
-    // Starts the search with an empty set of visited cities.
+    // starts the search with an empty set of visited cities
     private static boolean hasRoute(String from, String to) {
         HashSet<String> visited = new HashSet<String>();
         return search(from, to, visited);
     }
 
-    // Tries every direct flight out of a city, skipping cities we already visited so we never loop forever.
+    // tries every direct flight out of a city skipping cities we already visited so
+    // we never loop forever.
     private static boolean search(String current, String to, HashSet<String> visited) {
         visited.add(current);
 
@@ -54,7 +55,7 @@ public class Prog3b {
         for (int i = 0; i < nextCities.size(); i++) {
             String next = nextCities.get(i);
 
-            // We found the city we were looking for.
+            // We found the city we were looking for
             if (next.equals(to)) {
                 return true;
             }
@@ -70,14 +71,14 @@ public class Prog3b {
         return false;
     }
 
-    // Reads the two cities from the command line and prints true or false.
+    // reads the two cities from the command line and prints true or false.
     public static void main(String[] args) {
         if (args.length != 2) {
             System.out.println("Usage: java -jar prog3b.jar <fromCity> <toCity>");
             return;
         }
 
-        // Clean up the city names so "Omaha," and "omaha" are treated the same.
+        // clean up the city names so "Omaha," and "omaha" are treated the same
         String from = args[0].replace(",", "").trim().toLowerCase();
         String to = args[1].replace(",", "").trim().toLowerCase();
 

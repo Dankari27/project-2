@@ -1,4 +1,4 @@
-% This file is a small database of Towson courses that you can ask questions about.
+% This file is a small database of Towson courses that you can ask questions about
 
 % Each fact is: course(Name, location(Building, Room), time(Day, StartTime), instructor(LastName)).
 course(cosc455, location(yr7800, 204), time(t, 1100), instructor(dehlinger)).
@@ -21,16 +21,16 @@ course(cosc418, location(yr7800, 202), time(r, 1400), instructor(wang)).
 course(cosc412, location(yr7800, 125), time(t, 1900), instructor(deng)).
 course(cosc412, location(yr7800, 125), time(r, 1900), instructor(deng)).
 
-% True if the instructor teaches a class at the given time.
+% Is true if the instructor teaches a class at the given time
 is_teaching(LastName, Period) :-
     course(_Course, _Location, Period, instructor(LastName)).
 
-% True if the course is taught by the instructor, and distinct makes each pair show up only once.
+%True if the course is taught by the instructor, with each pair shown only once
 is_instructor(LastName, Course) :-
     distinct(teaches(LastName, Course),
              course(Course, _Location, _Time, instructor(LastName))).
 
-% True if the instructor is in the given location on the given day and hour.
+% true if the instructor is in the given location on the given day and hour.
 is_busy(LastName, Days, Hour, Location) :-
     course(_Course, Location, time(Days, Hour), instructor(LastName)).
 
@@ -38,12 +38,12 @@ is_busy(LastName, Days, Hour, Location) :-
 cannot_meet(Time, Instructor1, _Instructor2) :-
     is_teaching(Instructor1, Time).
 
-% They also cannot meet if only the second one is teaching then (so the same time is not listed twice).
+%They also cannot meet if the second one is teaching
 cannot_meet(Time, Instructor1, Instructor2) :-
     is_teaching(Instructor2, Time),
     \+ is_teaching(Instructor1, Time).
 
-% Two different courses conflict if they meet on the same day at the same start time, and distinct lists each pair once.
+% two different courses conflict if they start on the same day at the same time with each pair shown only once
 schedule_conflict(Course1, Course2) :-
     distinct(Course1-Course2,
              ( course(Course1, _Location1, time(Day, Start), _Instructor1),

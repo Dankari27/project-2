@@ -3,7 +3,7 @@
 % Print the usage instructions as soon as the file is loaded.
 :- initialization(show_instructions).
 
-% A bit can only be 0 or 1.
+% a bit can only be 0 or 1.
 bit(0).
 bit(1).
 
@@ -11,7 +11,7 @@ bit(1).
 not(0, 1).
 not(1, 0).
 
-% AND gate: output is 1 only when both inputs are 1.
+%AND gate: output is 1 only when both inputs are 1.
 and(0, 0, 0).
 and(0, 1, 0).
 and(1, 0, 0).
@@ -29,7 +29,7 @@ xor(0, 1, 1).
 xor(1, 0, 1).
 xor(1, 1, 0).
 
-% Half-subtractor: Difference is A XOR B, and Borrow is (NOT A) AND B.
+%half subtractor: subtracts B from A and says whether it had to borrow.
 half_subtractor(A, B, Difference, Borrow) :-
     bit(A),
     bit(B),
@@ -37,13 +37,13 @@ half_subtractor(A, B, Difference, Borrow) :-
     not(A, NotA),
     and(NotA, B, Borrow).
 
-% 1-to-2 decoder: output D0 is on when A is 0, and output D1 is on when A is 1.
+% 1to 2 decoder:output D0 is on when A is 0 and output D1 is on when A is 1.
 decoder_1to2(A, D0, D1) :-
     bit(A),
     not(A, D0),
     D1 = A.
 
-% 2-to-4 decoder: exactly one of the four outputs turns on, picked by the two inputs A and B.
+% 2to4 decoder: exactly one of the four outputs turns on, picked by the two inputs A and B.
 decoder_2to4(A, B, D0, D1, D2, D3) :-
     bit(A),
     bit(B),
@@ -54,7 +54,7 @@ decoder_2to4(A, B, D0, D1, D2, D3) :-
     and(A, NotB, D2),
     and(A, B, D3).
 
-% 2-input multiplexer: when S is 0 the output is I0, and when S is 1 the output is I1.
+%2 input multiplexer: when S is 0 the output is I0, and when S is 1 the output is I1.
 mux_2to1(I0, I1, S, Y) :-
     bit(I0),
     bit(I1),
@@ -64,7 +64,7 @@ mux_2to1(I0, I1, S, Y) :-
     and(I1, S, Pick1),
     or(Pick0, Pick1, Y).
 
-% 4-input multiplexer: the two select bits S1 and S0 pick which of I0, I1, I2, I3 goes to the output.
+% 4 input multiplexer: the two select bits S1 and S0 pick which of I0, I1, I2, I3 goes to the output.
 mux_4to1(I0, I1, I2, I3, S1, S0, Y) :-
     bit(I0),
     bit(I1),
@@ -86,14 +86,14 @@ mux_4to1(I0, I1, I2, I3, S1, S0, Y) :-
     or(Pick2, Pick3, High),
     or(Low, High, Y).
 
-% Print one row of the half-subtractor table, then fail so Prolog finds the next row.
+% Print one row of the half-subtractor table then fail so Prolog finds the next row.
 half_subtractor_rows :-
     half_subtractor(A, B, Difference, Borrow),
     write(A), write(' '), write(B), write(' | '),
     write(Difference), write('          '), write(Borrow), nl,
     fail.
 
-% Stop once every row has been printed.
+% stop once every row has been printed.
 half_subtractor_rows.
 
 % Print the header and every row of the half-subtractor truth table.
@@ -101,7 +101,7 @@ half_subtractor_table :-
     write('A B | Difference Borrow'), nl,
     half_subtractor_rows.
 
-% Print one row of the 1-to-2 decoder table, then fail so Prolog finds the next row.
+%prints one row of the 1-to-2 decoder table, then fail so Prolog finds the next row.
 decoder_1to2_rows :-
     decoder_1to2(A, D0, D1),
     write(A), write(' | '),
@@ -111,12 +111,12 @@ decoder_1to2_rows :-
 % Stop once every row has been printed.
 decoder_1to2_rows.
 
-% Print the header and every row of the 1-to-2 decoder truth table.
+% Print the header and every row of the 1 to 2 decoder truth table.
 decoder_1to2_table :-
     write('A | D0 D1'), nl,
     decoder_1to2_rows.
 
-% Print one row of the 2-to-4 decoder table, then fail so Prolog finds the next row.
+% prints one row of the 2 to 4 decoder table, then fail so Prolog finds the next row.
 decoder_2to4_rows :-
     decoder_2to4(A, B, D0, D1, D2, D3),
     write(A), write(' '), write(B), write(' | '),
@@ -168,20 +168,4 @@ mux_4to1_table :-
 show_instructions :-
     nl,
     write('=== Digital Circuits in Prolog ==='), nl,
-    write('All inputs and outputs are 0 or 1. Use variables to see every row.'), nl,
-    nl,
-    write('Half-Subtractor:  half_subtractor(A, B, Difference, Borrow).'), nl,
-    write('   Example: half_subtractor(0, 1, D, B).   Full table: half_subtractor_table.'), nl,
-    nl,
-    write('1-to-2 Decoder:   decoder_1to2(A, D0, D1).'), nl,
-    write('   Example: decoder_1to2(1, D0, D1).       Full table: decoder_1to2_table.'), nl,
-    nl,
-    write('2-to-4 Decoder:   decoder_2to4(A, B, D0, D1, D2, D3).'), nl,
-    write('   Example: decoder_2to4(1, 0, D0, D1, D2, D3).   Full table: decoder_2to4_table.'), nl,
-    nl,
-    write('2-Input MUX:      mux_2to1(I0, I1, S, Y).'), nl,
-    write('   Example: mux_2to1(0, 1, 1, Y).          Full table: mux_2to1_table.'), nl,
-    nl,
-    write('4-Input MUX:      mux_4to1(I0, I1, I2, I3, S1, S0, Y).'), nl,
-    write('   Example: mux_4to1(0, 0, 1, 0, 1, 0, Y). Full table: mux_4to1_table.'), nl,
-    nl.
+    write('All inputs and outputs are 0 or 1. Uses variables to see every row.'), nl.

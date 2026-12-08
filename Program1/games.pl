@@ -1,5 +1,5 @@
 
-% --- Basic game facts -----------------------------------------
+%basic game facts 
 
 game(catan).
 game(ticket_to_ride).
